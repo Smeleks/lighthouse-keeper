@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
-[sub_resource type="RectangleShape2D" id="rock_shape"]
-size = Vector2(14, 10)
+[ext_resource type="PackedScene" path="res://scenes/tree.tscn" id="1_tree"]
+[ext_resource type="PackedScene" path="res://scenes/stone.tscn" id="2_stone"]
 
 [sub_resource type="RectangleShape2D" id="lighthouse_shape"]
 size = Vector2(24, 14)
@@ -42,28 +42,28 @@ color = Color(0.85, 0.25, 0.2, 1)
 [node name="LighthouseCollision" type="CollisionShape2D" parent="Lighthouse"]
 shape = SubResource("lighthouse_shape")
 
-[node name="Rock1" type="StaticBody2D" parent="."]
+[node name="Resources" type="Node2D" parent="."]
+
+[node name="Tree1" parent="Resources" instance=ExtResource("1_tree")]
+position = Vector2(-60, -30)
+
+[node name="Tree2" parent="Resources" instance=ExtResource("1_tree")]
+position = Vector2(-95, 45)
+
+[node name="Tree3" parent="Resources" instance=ExtResource("1_tree")]
+position = Vector2(65, -45)
+
+[node name="Tree4" parent="Resources" instance=ExtResource("1_tree")]
+position = Vector2(45, 70)
+
+[node name="Tree5" parent="Resources" instance=ExtResource("1_tree")]
+position = Vector2(125, -20)
+
+[node name="Stone1" parent="Resources" instance=ExtResource("2_stone")]
 position = Vector2(110, 40)
 
-[node name="Visual" type="ColorRect" parent="Rock1"]
-offset_left = -7.0
-offset_top = -5.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.5, 0.5, 0.55, 1)
+[node name="Stone2" parent="Resources" instance=ExtResource("2_stone")]
+position = Vector2(-120, 0)
 
-[node name="RockCollision" type="CollisionShape2D" parent="Rock1"]
-shape = SubResource("rock_shape")
-
-[node name="Rock2" type="StaticBody2D" parent="."]
-position = Vector2(-120, 30)
-
-[node name="Visual" type="ColorRect" parent="Rock2"]
-offset_left = -7.0
-offset_top = -5.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.5, 0.5, 0.55, 1)
-
-[node name="RockCollision" type="CollisionShape2D" parent="Rock2"]
-shape = SubResource("rock_shape")
+[node name="Stone3" parent="Resources" instance=ExtResource("2_stone")]
+position = Vector2(-30, 80)

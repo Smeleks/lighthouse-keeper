@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resource_node.gd" id="1_res"]
+
+[sub_resource type="RectangleShape2D" id="stone_shape"]
+size = Vector2(14, 10)
+
+[node name="Stone" type="StaticBody2D"]
+script = ExtResource("1_res")
+resource_type = "stone"
+hits_needed = 5
+amount = 1
+respawn_time = 20.0
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -7.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = 5.0
+color = Color(0.5, 0.5, 0.55, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("stone_shape")
