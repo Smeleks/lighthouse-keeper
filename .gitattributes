@@ -1,0 +1,6 @@
+# Одинаковые переводы строк на всех системах
+* text=auto eol=lf
+*.png binary
+*.aseprite binary
+*.wav binary
+*.ogg binary

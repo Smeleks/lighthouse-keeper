@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="RectangleShape2D" id="rock_shape"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="lighthouse_shape"]
+size = Vector2(24, 14)
+
+[node name="Island" type="Node2D"]
+
+[node name="Sand" type="Polygon2D" parent="."]
+color = Color(0.91, 0.8, 0.55, 1)
+polygon = PackedVector2Array(-200, -80, -140, -130, 0, -150, 140, -130, 200, -80, 220, 20, 170, 110, 40, 140, -100, 130, -190, 80, -220, 0)
+
+[node name="Grass" type="Polygon2D" parent="."]
+color = Color(0.45, 0.7, 0.35, 1)
+polygon = PackedVector2Array(-144, -58, -101, -94, 0, -108, 101, -94, 144, -58, 158, 14, 122, 79, 29, 101, -72, 94, -137, 58, -158, 0)
+
+[node name="Shore" type="StaticBody2D" parent="."]
+
+[node name="ShoreCollision" type="CollisionPolygon2D" parent="Shore"]
+build_mode = 1
+polygon = PackedVector2Array(-184, -74, -129, -120, 0, -138, 129, -120, 184, -74, 202, 18, 156, 101, 37, 129, -92, 120, -175, 74, -202, 0)
+
+[node name="Lighthouse" type="StaticBody2D" parent="."]
+position = Vector2(0, -80)
+
+[node name="Tower" type="ColorRect" parent="Lighthouse"]
+offset_left = -12.0
+offset_top = -40.0
+offset_right = 12.0
+offset_bottom = 7.0
+color = Color(0.95, 0.95, 0.92, 1)
+
+[node name="Lamp" type="ColorRect" parent="Lighthouse"]
+offset_left = -12.0
+offset_top = -52.0
+offset_right = 12.0
+offset_bottom = -40.0
+color = Color(0.85, 0.25, 0.2, 1)
+
+[node name="LighthouseCollision" type="CollisionShape2D" parent="Lighthouse"]
+shape = SubResource("lighthouse_shape")
+
+[node name="Rock1" type="StaticBody2D" parent="."]
+position = Vector2(110, 40)
+
+[node name="Visual" type="ColorRect" parent="Rock1"]
+offset_left = -7.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = 5.0
+color = Color(0.5, 0.5, 0.55, 1)
+
+[node name="RockCollision" type="CollisionShape2D" parent="Rock1"]
+shape = SubResource("rock_shape")
+
+[node name="Rock2" type="StaticBody2D" parent="."]
+position = Vector2(-120, 30)
+
+[node name="Visual" type="ColorRect" parent="Rock2"]
+offset_left = -7.0
+offset_top = -5.0
+offset_right = 7.0
+offset_bottom = 5.0
+color = Color(0.5, 0.5, 0.55, 1)
+
+[node name="RockCollision" type="CollisionShape2D" parent="Rock2"]
+shape = SubResource("rock_shape")
